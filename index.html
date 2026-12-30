@@ -353,11 +353,10 @@
         let catalogSearchQuery = '';
         let catalogKecamatanFilter = 'ALL';
         let catalogSortBy = 'default';
-        let buyerOrdersTab = 'all'; // 'all' | 'pending_approval' | 'processing' | 'ready' | 'delivered' | 'cancelled'
+        let buyerOrdersTab = 'all';
         let buyerOrderSearchQuery = '';
         let buyerOrderPaymentFilter = 'ALL';
-        let cartDeliveryMethod = 'delivery'; // 'delivery' (Antar / Transfer) | 'pickup' (Ambil / COD)
-        let farmerActiveTab = 'products'; // 'products' | 'orders'
+        let farmerActiveTab = 'dashboard';
         let farmerSelectedCategory = 'ALL';
         let farmerProductSearch = '';
         let farmerApprovalSubFilter = 'ALL';
@@ -482,12 +481,12 @@
         function getOrderStatusMeta(status, deliveryMethod) {
             const isPickup = deliveryMethod === 'pickup';
             switch (status) {
-                case 'pending_approval': return { label: 'Diproses', longLabel: 'Menunggu Persetujuan Petani', badgeClass: 'bg-amber-100 text-amber-800 border border-amber-200', accentBar: 'from-amber-400 to-orange-500', icon: 'clock', step: 1 };
-                case 'processing': return { label: 'Dikemas', longLabel: 'Sedang Dikemas oleh Petani', badgeClass: 'bg-sky-100 text-sky-800 border border-sky-200', accentBar: 'from-sky-500 to-cyan-500', icon: 'package-check', step: 2 };
-                case 'ready': return { label: isPickup ? 'Siap Diambil' : 'Sedang Diantar', longLabel: isPickup ? 'Siap Diambil di Lapak (COD)' : 'Sedang Diantar ke Alamat', badgeClass: 'bg-indigo-100 text-indigo-800 border border-indigo-200', accentBar: 'from-indigo-500 to-purple-500', icon: isPickup ? 'store' : 'truck', step: 3 };
-                case 'delivered': return { label: 'Selesai', longLabel: 'Pesanan Selesai', badgeClass: 'bg-emerald-100 text-emerald-800 border border-emerald-200', accentBar: 'from-emerald-500 to-agri-600', icon: 'check-circle-2', step: 4 };
-                case 'cancelled': return { label: 'Dibatalkan', longLabel: 'Pesanan Dibatalkan', badgeClass: 'bg-red-100 text-red-800 border border-red-200', accentBar: 'from-red-500 to-rose-600', icon: 'x-circle', step: 0 };
-                default: return { label: status || 'Diproses', longLabel: status || 'Diproses', badgeClass: 'bg-slate-100 text-slate-700 border border-slate-200', accentBar: 'from-slate-400 to-slate-500', icon: 'package', step: 1 };
+                case 'pending_approval': return { label: 'Menunggu Persetujuan Petani', badgeClass: 'bg-amber-100 text-amber-800 border border-amber-200', accentBar: 'from-amber-400 to-orange-500', icon: 'clock', step: 1 };
+                case 'processing': return { label: 'Dikemas / Diproses', badgeClass: 'bg-sky-100 text-sky-800 border border-sky-200', accentBar: 'from-sky-500 to-cyan-500', icon: 'package-check', step: 2 };
+                case 'ready': return { label: isPickup ? 'Siap Diambil' : 'Sedang Diantar', badgeClass: 'bg-indigo-100 text-indigo-800 border border-indigo-200', accentBar: 'from-indigo-500 to-purple-500', icon: isPickup ? 'store' : 'truck', step: 3 };
+                case 'delivered': return { label: 'Selesai', badgeClass: 'bg-emerald-100 text-emerald-800 border border-emerald-200', accentBar: 'from-emerald-500 to-agri-600', icon: 'check-circle-2', step: 4 };
+                case 'cancelled': return { label: 'Dibatalkan', badgeClass: 'bg-red-100 text-red-800 border border-red-200', accentBar: 'from-red-500 to-rose-600', icon: 'x-circle', step: 0 };
+                default: return { label: status || 'Diproses', badgeClass: 'bg-slate-100 text-slate-700 border border-slate-200', accentBar: 'from-slate-400 to-slate-500', icon: 'package', step: 1 };
             }
         }
 
@@ -900,6 +899,7 @@
                     </div>
 
                     <form onsubmit="handleUpdateProfileSubmit(event)" class="p-6 space-y-4 text-xs">
+                        <!-- Foto Profil -->
                         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5">
                             <div class="flex items-center gap-3.5">
                                 <img id="edit-prof-avatar-preview" src="${avatarSrc}" onerror="this.onerror=null;this.src='${getDefaultAvatar(user.role)}';" class="w-16 h-16 rounded-2xl object-cover ring-2 ring-agri-500/30 shrink-0" />
@@ -968,14 +968,14 @@
                                     <label class="block font-bold text-slate-700 mb-1">Kata Sandi Sebelumnya</label>
                                     <div class="relative">
                                         <input id="edit-prof-old-password" type="password" placeholder="Masukkan kata sandi saat ini" class="w-full px-3.5 pr-10 py-2.5 rounded-xl border border-slate-300 text-sm bg-white" />
-                                        <button id="edit-prof-old-pass-toggle" type="button" onclick="togglePasswordVisibility('edit-prof-old-password', 'edit-prof-old-pass-toggle')" class="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 absolute right-2 top-1/2 -translate-y-1/2"><i data-lucide="eye" class="w-4 h-4"></i></button>
+                                        <button id="edit-prof-old-pass-toggle" type="button" onclick="togglePasswordVisibility('edit-prof-old-password', 'edit-prof-old-pass-toggle')" class="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 absolute right-2 top-1/2 -translate-y-1/2" title="Lihat / Sembunyikan Kata Sandi Sebelumnya" aria-label="Lihat / Sembunyikan Kata Sandi Sebelumnya"><i data-lucide="eye" class="w-4 h-4"></i></button>
                                     </div>
                                 </div>
                                 <div>
                                     <label class="block font-bold text-slate-700 mb-1">Kata Sandi Baru</label>
                                     <div class="relative">
                                         <input id="edit-prof-password" type="password" minlength="3" placeholder="Masukkan kata sandi baru" class="w-full px-3.5 pr-10 py-2.5 rounded-xl border border-slate-300 text-sm bg-white" />
-                                        <button id="edit-prof-pass-toggle" type="button" onclick="togglePasswordVisibility('edit-prof-password', 'edit-prof-pass-toggle')" class="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 absolute right-2 top-1/2 -translate-y-1/2"><i data-lucide="eye" class="w-4 h-4"></i></button>
+                                        <button id="edit-prof-pass-toggle" type="button" onclick="togglePasswordVisibility('edit-prof-password', 'edit-prof-pass-toggle')" class="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 absolute right-2 top-1/2 -translate-y-1/2" title="Lihat / Sembunyikan Kata Sandi Baru" aria-label="Lihat / Sembunyikan Kata Sandi Baru"><i data-lucide="eye" class="w-4 h-4"></i></button>
                                     </div>
                                 </div>
                             </div>
@@ -1042,9 +1042,18 @@
             const oldPass = (document.getElementById('edit-prof-old-password')?.value || '').trim();
             const newPass = (document.getElementById('edit-prof-password')?.value || '').trim();
             if (oldPass || newPass) {
-                if (!oldPass) return showToast('Masukkan kata sandi sebelumnya terlebih dahulu.', 'error');
-                if (oldPass !== target.password) return showToast('Kata sandi sebelumnya tidak sesuai.', 'error');
-                if (!newPass || newPass.length < 3) return showToast('Kata sandi baru minimal 3 karakter.', 'error');
+                if (!oldPass) {
+                    return showToast('Masukkan kata sandi sebelumnya terlebih dahulu untuk mengganti kata sandi.', 'error');
+                }
+                if (oldPass !== target.password) {
+                    return showToast('Kata sandi sebelumnya tidak sesuai.', 'error');
+                }
+                if (!newPass) {
+                    return showToast('Masukkan kata sandi baru yang ingin disimpan.', 'error');
+                }
+                if (newPass.length < 3) {
+                    return showToast('Kata sandi baru minimal 3 karakter.', 'error');
+                }
                 target.password = newPass;
             }
 
@@ -1137,7 +1146,7 @@
                             <div class="lg:col-span-7 space-y-4">
                                 <span class="inline-flex items-center gap-1.5 bg-white/15 px-3 py-1 rounded-full text-xs font-bold text-amber-200"><i data-lucide="sprout" class="w-3.5 h-3.5"></i> Platform Pemasaran Hasil Pertanian Kab. OKU</span>
                                 <h1 class="text-2xl sm:text-4xl font-extrabold leading-tight">Hasil Panen Segar Langsung dari Petani <span class="text-amber-300">Kab. OKU</span></h1>
-                                <p class="text-xs sm:text-sm text-emerald-50/90 max-w-2xl"><strong>AgriConnect</strong> menghubungkan petani lokal Kabupaten Ogan Komering Ulu langsung kepada pembeli dengan sistem Antar (Transfer) & Ambil Sendiri (COD).</p>
+                                <p class="text-xs sm:text-sm text-emerald-50/90 max-w-2xl"><strong>AgriConnect</strong> menghubungkan petani lokal Kabupaten Ogan Komering Ulu langsung kepada pembeli dengan katalog terpadu, chat langsung, dan laporan pendapatan PDF.</p>
                                 <div class="flex flex-wrap gap-3">
                                     <button onclick="openCatalogView('ALL')" class="px-5 py-3 rounded-xl bg-white text-agri-800 font-extrabold text-xs sm:text-sm shadow">Jelajahi Katalog OKU</button>
                                     <button onclick="openAuthModal('register', 'pembeli')" class="px-5 py-3 rounded-xl bg-harvest-500 hover:bg-harvest-600 text-white font-extrabold text-xs sm:text-sm shadow">Daftar Akun Pembeli</button>
@@ -1207,7 +1216,7 @@
             lucide.createIcons();
         }
 
-        // ==================== 8. CART (ALA SHOPEE) & ORDERS ====================
+        // ==================== 8. CART & ORDERS ====================
         function addToCart(productId, qtyToAdd = 1) {
             const user = syncCurrentUser();
             if (!user) return openAuthModal('login', 'pembeli');
@@ -1222,224 +1231,52 @@
             renderNavbar();
             showToast(`"${prod.name}" masuk ke keranjang!`);
         }
-
-        function toggleCartItemSelect(cartId) {
-            const db = getDB();
-            const item = db.cart.find(c => c.id === cartId);
-            if (item) item.selected = item.selected === false ? true : false;
-            saveDB(db);
-            renderCartView();
-        }
-
-        function toggleSelectAllCart(checked) {
-            const user = syncCurrentUser();
-            if (!user) return;
-            const db = getDB();
-            db.cart.filter(c => c.buyerId === user.id).forEach(c => { c.selected = checked; });
-            saveDB(db);
-            renderCartView();
-        }
-
-        function updateCartItemQty(cartId, delta) {
-            const db = getDB();
-            const item = db.cart.find(c => c.id === cartId);
-            if (!item) return;
-            const prod = db.products.find(p => p.id === item.productId);
-            const maxStock = prod ? (Number(prod.stock) || 1) : 99;
-            const nextQty = (Number(item.qty) || 1) + delta;
-            if (nextQty <= 0) {
-                db.cart = db.cart.filter(c => c.id !== cartId);
-                showToast('Produk dihapus dari keranjang.');
-            } else {
-                item.qty = Math.min(maxStock, nextQty);
-            }
-            saveDB(db);
-            renderNavbar();
-            renderCartView();
-        }
-
-        function removeCartItem(cartId) {
-            const db = getDB();
-            db.cart = db.cart.filter(c => c.id !== cartId);
-            saveDB(db);
-            renderNavbar();
-            renderCartView();
-            showToast('Produk dihapus dari keranjang.');
-        }
-
-        function setCartDeliveryMethod(method) {
-            cartDeliveryMethod = method === 'pickup' ? 'pickup' : 'delivery';
-            renderCartView();
-        }
-
         function openDirectBuyModal(productId) {
             const user = syncCurrentUser();
             if (!user) return openAuthModal('login', 'pembeli');
             if (user.role !== 'pembeli') return showToast('Hanya Pembeli yang dapat memesan.', 'warning');
-            addToCart(productId, 1);
-            openCartView();
+            const db = getDB();
+            const prod = db.products.find(p => p.id === productId);
+            if (!prod) return;
+            const totalPrice = Number(prod.price) || 0;
+            const orderObj = {
+                id: 'ORD-OKU-' + Math.floor(1000 + Math.random() * 9000),
+                buyerId: user.id, farmerId: prod.farmerId, productId: prod.id,
+                productName: prod.name, unit: prod.unit, unitPrice: prod.price, qty: 1, totalPrice,
+                paymentMethod: 'cash', deliveryMethod: 'pickup', recipientName: user.name, recipientPhone: user.phone,
+                kecamatan: user.kecamatan, deliveryAddress: `Ambil langsung ke lokasi petani (Kec. ${prod.kecamatan}, Kab. OKU)`,
+                transferNote: '-', notes: 'Pesanan cepat', scheduledTime: '', scheduleNote: '', status: 'pending_approval', createdAt: Date.now()
+            };
+            prod.stock = Math.max(0, (prod.stock || 0) - 1);
+            prod.sold = (prod.sold || 0) + 1;
+            db.orders.unshift(orderObj);
+            saveDB(db);
+            renderNavbar();
+            renderAll();
+            showToast(`Pesanan ${orderObj.id} dibuat! Menunggu persetujuan petani.`);
         }
-
         function renderCartView() {
             const main = document.getElementById('app-main');
             const user = syncCurrentUser();
-            if (!user) return openAuthModal('login', 'pembeli');
             const db = getDB();
-            const myCart = db.cart
-                .filter(c => c.buyerId === user.id)
-                .map(c => ({ ...c, prod: db.products.find(p => p.id === c.productId) }))
-                .filter(i => i.prod);
-
-            const allSelected = myCart.length > 0 && myCart.every(i => i.selected !== false);
-            const selectedItems = myCart.filter(i => i.selected !== false);
-            const selectedSubtotal = selectedItems.reduce((s, i) => s + (i.prod.price * i.qty), 0);
-            const shippingFee = cartDeliveryMethod === 'delivery' && selectedItems.length > 0 ? 10000 : 0;
-            const grandTotal = selectedSubtotal + shippingFee;
-
-            // Kelompokkan rekening petani dari item yang dipilih
-            const farmerBanks = [...new Set(selectedItems.map(i => {
-                const f = db.users.find(u => u.id === i.prod.farmerId);
-                return f ? `${f.name}: ${f.bankAccount || 'Hubungi petani via chat'}` : null;
-            }).filter(Boolean))];
-
+            const myCart = db.cart.filter(c => c.buyerId === user.id).map(c => ({ ...c, prod: db.products.find(p => p.id === c.productId) })).filter(i => i.prod);
+            const total = myCart.reduce((s, i) => s + (i.prod.price * i.qty), 0);
             main.innerHTML = `
                 <div class="space-y-5 animate-fade-in">
-                    <div class="flex flex-wrap items-center justify-between gap-3">
-                        <div>
-                            <h1 class="text-2xl font-extrabold text-slate-900 flex items-center gap-2">
-                                <i data-lucide="shopping-cart" class="w-6 h-6 text-harvest-500"></i> Keranjang Belanja (${myCart.length})
-                            </h1>
-                            <p class="text-xs text-slate-500 mt-0.5">Pilih produk, atur jumlah, lalu pilih sistem <strong>Antar (Transfer)</strong> atau <strong>Ambil Sendiri (COD)</strong>.</p>
-                        </div>
-                        <button onclick="openCatalogView('ALL')" class="px-4 py-2.5 rounded-xl bg-agri-600 hover:bg-agri-700 text-white font-extrabold text-xs inline-flex items-center gap-1.5 shadow-sm transition">
-                            <i data-lucide="plus-circle" class="w-4 h-4"></i> Tambah Produk Lain
-                        </button>
-                    </div>
-
-                    ${myCart.length === 0 ? `
-                        <div class="bg-white rounded-3xl p-12 text-center border border-slate-200 space-y-3">
-                            <div class="w-16 h-16 rounded-2xl bg-harvest-50 text-harvest-500 flex items-center justify-center mx-auto">
-                                <i data-lucide="shopping-bag" class="w-8 h-8"></i>
-                            </div>
-                            <p class="text-base font-extrabold text-slate-800">Keranjang belanja Anda masih kosong</p>
-                            <p class="text-xs text-slate-500">Yuk pilih hasil panen segar langsung dari petani Kabupaten OKU.</p>
-                            <button onclick="openCatalogView('ALL')" class="mt-2 px-6 py-3 rounded-xl bg-agri-600 hover:bg-agri-700 text-white text-xs font-extrabold shadow-sm">Jelajahi Katalog Sekarang</button>
-                        </div>
-                    ` : `
-                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-                            <!-- Daftar Produk Keranjang Ala Shopee -->
-                            <div class="lg:col-span-8 space-y-3">
-                                <div class="bg-white rounded-2xl border border-slate-200 px-4 py-3 flex items-center justify-between text-xs">
-                                    <label class="inline-flex items-center gap-2.5 cursor-pointer font-extrabold text-slate-800">
-                                        <input type="checkbox" ${allSelected ? 'checked' : ''} onchange="toggleSelectAllCart(this.checked)" class="w-4 h-4 accent-agri-600 rounded" />
-                                        <span>Pilih Semua (${myCart.length} Produk)</span>
-                                    </label>
-                                    <span class="text-slate-500">${selectedItems.length} dipilih</span>
-                                </div>
-
-                                ${myCart.map(i => {
-                                    const farmer = db.users.find(u => u.id === i.prod.farmerId);
-                                    const isChecked = i.selected !== false;
-                                    const lineTotal = i.prod.price * i.qty;
-                                    return `
-                                        <div class="bg-white rounded-3xl border ${isChecked ? 'border-agri-300 ring-1 ring-agri-100' : 'border-slate-200'} p-4 transition">
-                                            <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-slate-100 text-[11px]">
-                                                <div class="flex items-center gap-2 font-extrabold text-slate-800">
-                                                    <i data-lucide="store" class="w-3.5 h-3.5 text-agri-600"></i>
-                                                    <span>${farmer ? (farmer.farmName || farmer.name) : 'Petani OKU'}</span>
-                                                    <span class="text-slate-400 font-normal">• Kec. ${i.prod.kecamatan}</span>
-                                                </div>
-                                                <button onclick="openChatWithUser('${i.prod.farmerId}', '${i.prod.id}')" class="text-agri-700 hover:underline font-bold">Chat Petani</button>
-                                            </div>
-                                            <div class="flex items-center gap-3.5">
-                                                <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleCartItemSelect('${i.id}')" class="w-4 h-4 accent-agri-600 rounded shrink-0 cursor-pointer" />
-                                                <img src="${i.prod.image}" onerror="this.onerror=null;this.src='${getFallbackImage(i.prod.category)}';" class="w-20 h-20 rounded-2xl object-cover border border-slate-100 shrink-0" />
-                                                <div class="flex-1 min-w-0 space-y-1.5">
-                                                    <p class="text-xs sm:text-sm font-extrabold text-slate-900 line-clamp-2">${i.prod.name}</p>
-                                                    <p class="text-xs font-bold text-agri-700">${formatRupiah(i.prod.price)} <span class="font-normal text-slate-500">/${i.prod.unit}</span></p>
-                                                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                                                        <div class="inline-flex items-center border border-slate-200 rounded-xl overflow-hidden bg-slate-50">
-                                                            <button onclick="updateCartItemQty('${i.id}', -1)" class="w-8 h-8 flex items-center justify-center hover:bg-slate-200 font-extrabold text-slate-700">-</button>
-                                                            <span class="w-10 text-center text-xs font-extrabold text-slate-900">${i.qty}</span>
-                                                            <button onclick="updateCartItemQty('${i.id}', 1)" class="w-8 h-8 flex items-center justify-center hover:bg-slate-200 font-extrabold text-slate-700">+</button>
-                                                        </div>
-                                                        <div class="flex items-center gap-3">
-                                                            <span class="text-sm font-extrabold text-harvest-600">${formatRupiah(lineTotal)}</span>
-                                                            <button onclick="removeCartItem('${i.id}')" class="p-2 rounded-xl text-slate-400 hover:text-red-600 hover:bg-red-50 transition" title="Hapus">
-                                                                <i data-lucide="trash-2" class="w-4 h-4"></i>
-                                                            </button>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    `;
-                                }).join('')}
-                            </div>
-
-                            <!-- Panel Checkout Sticky -->
-                            <div class="lg:col-span-4 lg:sticky lg:top-20 bg-white rounded-3xl border border-slate-200 p-5 space-y-4 shadow-sm">
-                                <h2 class="text-sm font-extrabold text-slate-900">Metode Pengiriman &amp; Pembayaran</h2>
-                                <div class="grid grid-cols-2 gap-2.5">
-                                    <button type="button" onclick="setCartDeliveryMethod('delivery')" class="p-3 rounded-2xl border-2 text-left transition ${cartDeliveryMethod === 'delivery' ? 'border-agri-500 bg-agri-50/70 ring-1 ring-agri-400' : 'border-slate-200 hover:border-slate-300'}">
-                                        <div class="flex items-center gap-1.5 text-xs font-extrabold ${cartDeliveryMethod === 'delivery' ? 'text-agri-800' : 'text-slate-800'}">
-                                            <i data-lucide="truck" class="w-4 h-4"></i> Antar
-                                        </div>
-                                        <p class="text-[10px] text-slate-500 mt-1">Bayar <strong>Transfer</strong></p>
-                                    </button>
-                                    <button type="button" onclick="setCartDeliveryMethod('pickup')" class="p-3 rounded-2xl border-2 text-left transition ${cartDeliveryMethod === 'pickup' ? 'border-harvest-500 bg-harvest-50/70 ring-1 ring-harvest-400' : 'border-slate-200 hover:border-slate-300'}">
-                                        <div class="flex items-center gap-1.5 text-xs font-extrabold ${cartDeliveryMethod === 'pickup' ? 'text-harvest-600' : 'text-slate-800'}">
-                                            <i data-lucide="store" class="w-4 h-4"></i> Ambil Sendiri
-                                        </div>
-                                        <p class="text-[10px] text-slate-500 mt-1">Bayar <strong>COD</strong></p>
-                                    </button>
-                                </div>
-
-                                ${cartDeliveryMethod === 'delivery' ? `
-                                    <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3 space-y-2 text-[11px]">
-                                        <p class="font-extrabold text-sky-900 flex items-center gap-1.5"><i data-lucide="credit-card" class="w-3.5 h-3.5"></i> Info Rekening Transfer Petani</p>
-                                        ${farmerBanks.length ? farmerBanks.map(b => `<p class="text-sky-800 font-semibold">${b}</p>`).join('') : '<p class="text-sky-700">Pilih produk untuk melihat rekening.</p>'}
-                                        <input id="checkout-transfer-note" type="text" placeholder="No. Referensi / Bukti Transfer (opsional)" class="w-full px-3 py-2 rounded-xl border border-sky-300 bg-white text-xs mt-1" />
-                                    </div>
-                                ` : `
-                                    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 text-[11px] text-amber-900 space-y-1">
-                                        <p class="font-extrabold flex items-center gap-1.5"><i data-lucide="wallet" class="w-3.5 h-3.5"></i> Bayar di Tempat (COD)</p>
-                                        <p>Siapkan uang tunai saat mengambil pesanan langsung di kebun/lapak petani.</p>
-                                    </div>
-                                `}
-
-                                <div class="space-y-2">
-                                    <input id="checkout-note" type="text" placeholder="Catatan untuk petani (misal: pilih yang segar)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
-                                </div>
-
-                                <div class="border-t border-slate-100 pt-3 space-y-1.5 text-xs">
-                                    <div class="flex justify-between text-slate-600"><span>Subtotal (${selectedItems.length} produk)</span><span class="font-bold text-slate-900">${formatRupiah(selectedSubtotal)}</span></div>
-                                    <div class="flex justify-between text-slate-600"><span>Ongkos Kirim</span><span class="font-bold text-slate-900">${shippingFee > 0 ? formatRupiah(shippingFee) : 'Gratis'}</span></div>
-                                    <div class="flex justify-between text-sm font-extrabold text-slate-900 pt-2 border-t border-slate-100"><span>Total Tagihan</span><span class="text-harvest-600">${formatRupiah(grandTotal)}</span></div>
-                                </div>
-
-                                <button onclick="checkoutAllCart()" ${selectedItems.length === 0 ? 'disabled' : ''} class="w-full py-3 rounded-xl font-extrabold text-sm shadow transition ${selectedItems.length === 0 ? 'bg-slate-200 text-slate-400 cursor-not-allowed' : 'bg-gradient-to-r from-harvest-500 to-orange-600 hover:from-harvest-600 hover:to-orange-700 text-white'}">
-                                    Checkout (${selectedItems.length}) • ${cartDeliveryMethod === 'delivery' ? 'Transfer' : 'COD'}
-                                </button>
-                            </div>
+                    <h1 class="text-2xl font-extrabold text-slate-900">Keranjang Belanja (${myCart.length})</h1>
+                    ${myCart.length === 0 ? `<div class="bg-white rounded-3xl p-10 text-center border border-slate-200"><p class="text-sm font-bold text-slate-600 mb-3">Keranjang kosong.</p><button onclick="openCatalogView('ALL')" class="px-5 py-2.5 rounded-xl bg-agri-600 text-white text-xs font-extrabold">Jelajahi Katalog</button></div>` : `
+                        <div class="bg-white rounded-3xl border border-slate-200 p-5 space-y-4">
+                            ${myCart.map(i => `<div class="flex items-center justify-between border-b border-slate-100 pb-3 text-xs"><div><p class="font-extrabold text-slate-900">${i.prod.name}</p><p class="text-slate-500">${i.qty} ${i.prod.unit} × ${formatRupiah(i.prod.price)}</p></div><p class="font-extrabold text-agri-700">${formatRupiah(i.prod.price * i.qty)}</p></div>`).join('')}
+                            <div class="flex items-center justify-between pt-2"><span class="font-extrabold text-slate-900">Total: ${formatRupiah(total)}</span><button onclick="checkoutAllCart()" class="px-5 py-2.5 rounded-xl bg-agri-600 text-white font-extrabold text-xs">Checkout Sekarang</button></div>
                         </div>
                     `}
                 </div>
             `;
-            lucide.createIcons();
         }
-
         function checkoutAllCart() {
             const user = syncCurrentUser();
-            if (!user) return openAuthModal('login', 'pembeli');
             const db = getDB();
-            const items = db.cart.filter(c => c.buyerId === user.id && c.selected !== false);
-            if (items.length === 0) return showToast('Pilih minimal 1 produk untuk checkout.', 'warning');
-
-            const isDelivery = cartDeliveryMethod === 'delivery';
-            const transferNote = isDelivery ? ((document.getElementById('checkout-transfer-note')?.value || '').trim() || 'Menunggu konfirmasi transfer') : '-';
-            const orderNote = (document.getElementById('checkout-note')?.value || '').trim() || '-';
-
+            const items = db.cart.filter(c => c.buyerId === user.id);
             for (const item of items) {
                 const prod = db.products.find(p => p.id === item.productId);
                 if (!prod) continue;
@@ -1447,130 +1284,40 @@
                     id: 'ORD-OKU-' + Math.floor(1000 + Math.random() * 9000),
                     buyerId: user.id, farmerId: prod.farmerId, productId: prod.id,
                     productName: prod.name, unit: prod.unit, unitPrice: prod.price, qty: item.qty, totalPrice: prod.price * item.qty,
-                    paymentMethod: isDelivery ? 'transfer' : 'cash',
-                    deliveryMethod: isDelivery ? 'delivery' : 'pickup',
-                    recipientName: user.name, recipientPhone: user.phone,
-                    kecamatan: user.kecamatan,
-                    deliveryAddress: isDelivery ? getFormattedBuyerAddress(user) : `Ambil langsung ke lokasi petani (Kec. ${prod.kecamatan}, Kab. OKU)`,
-                    transferNote, notes: orderNote,
+                    paymentMethod: 'cash', deliveryMethod: 'pickup', recipientName: user.name, recipientPhone: user.phone,
+                    kecamatan: user.kecamatan, deliveryAddress: getFormattedBuyerAddress(user), transferNote: '-', notes: '-',
                     scheduledTime: '', scheduleNote: '', status: 'pending_approval', createdAt: Date.now()
                 });
                 prod.stock = Math.max(0, (prod.stock || 0) - item.qty);
                 prod.sold = (prod.sold || 0) + item.qty;
             }
-            const checkedIds = new Set(items.map(i => i.id));
-            db.cart = db.cart.filter(c => !checkedIds.has(c.id));
+            db.cart = db.cart.filter(c => c.buyerId !== user.id);
             saveDB(db);
             renderNavbar();
-            buyerOrdersTab = 'pending_approval';
-            currentView = 'orders';
-            renderAll();
-            showToast(`Checkout berhasil dengan metode ${isDelivery ? 'Antar (Transfer)' : 'Ambil Sendiri (COD)'}!`);
+            openBuyerOrdersMenu();
+            showToast('Checkout berhasil!');
         }
-
-        function confirmOrderReceived(orderId) {
-            const db = getDB();
-            const o = db.orders.find(x => x.id === orderId);
-            if (!o) return;
-            o.status = 'delivered';
-            saveDB(db);
-            renderAll();
-            showToast(`Pesanan ${o.id} ditandai Selesai. Terima kasih!`);
-        }
-
         function renderBuyerOrdersView() {
             const main = document.getElementById('app-main');
             const user = syncCurrentUser();
             const db = getDB();
-            const allMyOrders = db.orders.filter(o => o.buyerId === user.id).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-
-            const orderTabs = [
-                { id: 'all', label: 'Semua', count: allMyOrders.length },
-                { id: 'pending_approval', label: 'Diproses', count: allMyOrders.filter(o => o.status === 'pending_approval').length },
-                { id: 'processing', label: 'Dikemas', count: allMyOrders.filter(o => o.status === 'processing').length },
-                { id: 'ready', label: 'Siap / Diantar', count: allMyOrders.filter(o => o.status === 'ready').length },
-                { id: 'delivered', label: 'Selesai', count: allMyOrders.filter(o => o.status === 'delivered').length },
-                { id: 'cancelled', label: 'Dibatalkan', count: allMyOrders.filter(o => o.status === 'cancelled').length },
-            ];
-
-            const filteredOrders = buyerOrdersTab === 'all' ? allMyOrders : allMyOrders.filter(o => o.status === buyerOrdersTab);
-
+            const myOrders = db.orders.filter(o => o.buyerId === user.id);
             main.innerHTML = `
                 <div class="space-y-4 animate-fade-in">
                     <div class="flex flex-wrap items-center justify-between gap-3">
-                        <h1 class="text-2xl font-extrabold text-slate-900">Pesanan Saya (${allMyOrders.length})</h1>
+                        <h1 class="text-2xl font-extrabold text-slate-900">Pesanan Saya (${myOrders.length})</h1>
                         <div class="flex flex-wrap items-center gap-2">
-                            <button onclick="openCatalogView('ALL')" class="px-4 py-2 rounded-xl bg-agri-600 hover:bg-agri-700 text-white font-extrabold text-xs inline-flex items-center gap-1.5 shadow-sm transition">
-                                <i data-lucide="plus" class="w-4 h-4"></i> Belanja Lagi
+                            <button onclick="openUserBiodataModal(true)" class="px-4 py-2 rounded-xl bg-white hover:bg-agri-50 text-agri-800 border border-agri-200 font-extrabold text-xs inline-flex items-center gap-1.5 shadow-2xs transition">
+                                <i data-lucide="user-pen" class="w-4 h-4"></i> Edit Profil
                             </button>
                             <button onclick="openComplaintChatWithAdmin()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-xs inline-flex items-center gap-1.5 shadow-sm transition">
                                 <i data-lucide="shield-alert" class="w-4 h-4"></i> Keluhan ke Admin
                             </button>
                         </div>
                     </div>
-
-                    <!-- Tab Status Ala Shopee -->
-                    <div class="bg-white rounded-2xl border border-slate-200 p-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-                        ${orderTabs.map(t => {
-                            const active = buyerOrdersTab === t.id;
-                            return `
-                                <button onclick="buyerOrdersTab='${t.id}'; renderBuyerOrdersView();" class="px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition flex items-center gap-1.5 ${active ? 'bg-harvest-500 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'}">
-                                    <span>${t.label}</span>
-                                    <span class="px-1.5 py-0.5 rounded-full text-[10px] ${active ? 'bg-white/25 text-white' : 'bg-slate-100 text-slate-700'}">${t.count}</span>
-                                </button>
-                            `;
-                        }).join('')}
-                    </div>
-
-                    ${filteredOrders.length === 0 ? `
-                        <div class="bg-white rounded-3xl border border-slate-200 p-10 text-center text-xs text-slate-500">
-                            Belum ada pesanan pada tab ini.
-                        </div>
-                    ` : filteredOrders.map(o => {
+                    ${myOrders.map(o => {
                         const meta = getOrderStatusMeta(o.status, o.deliveryMethod);
-                        const isPickup = o.deliveryMethod === 'pickup';
-                        const step = meta.step;
-                        return `
-                            <div class="bg-white rounded-3xl border border-slate-200 p-5 space-y-4 text-xs">
-                                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
-                                    <div class="flex items-center gap-2 flex-wrap">
-                                        <span class="font-extrabold text-slate-900">${o.id}</span>
-                                        <span class="px-2 py-0.5 rounded-lg text-[10px] font-bold ${isPickup ? 'bg-harvest-50 text-harvest-600' : 'bg-sky-50 text-sky-700'}">${isPickup ? 'Ambil (COD)' : 'Antar (Transfer)'}</span>
-                                        <span class="text-slate-400">${formatDate(o.createdAt)}</span>
-                                    </div>
-                                    <span class="${meta.badgeClass} px-3 py-1 rounded-full font-extrabold">${meta.longLabel}</span>
-                                </div>
-
-                                <div class="flex flex-wrap items-center justify-between gap-3">
-                                    <div>
-                                        <p class="text-sm font-extrabold text-slate-900">${o.productName}</p>
-                                        <p class="text-slate-500 mt-0.5">${o.qty} ${o.unit} × ${formatRupiah(o.unitPrice)} • Total: <strong class="text-agri-700">${formatRupiah(o.totalPrice)}</strong></p>
-                                        <p class="text-slate-400 mt-0.5">${o.deliveryAddress}</p>
-                                    </div>
-                                    <div class="flex items-center gap-2">
-                                        <button onclick="openChatWithUser('${o.farmerId}', '${o.productId}', '${o.id}')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold">Chat Petani</button>
-                                        ${o.status === 'ready' ? `<button onclick="confirmOrderReceived('${o.id}')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold">Pesanan Diterima</button>` : ''}
-                                    </div>
-                                </div>
-
-                                ${o.status !== 'cancelled' ? `
-                                    <!-- Progress Steps -->
-                                    <div class="grid grid-cols-4 gap-2 pt-2 border-t border-slate-100">
-                                        ${[
-                                            { s: 1, label: 'Diproses' },
-                                            { s: 2, label: 'Dikemas' },
-                                            { s: 3, label: isPickup ? 'Siap Diambil' : 'Diantar' },
-                                            { s: 4, label: 'Selesai' }
-                                        ].map(st => `
-                                            <div class="text-center space-y-1">
-                                                <div class="h-1.5 rounded-full ${step >= st.s ? 'bg-agri-600' : 'bg-slate-200'}"></div>
-                                                <p class="text-[10px] font-bold ${step >= st.s ? 'text-agri-700' : 'text-slate-400'}">${st.label}</p>
-                                            </div>
-                                        `).join('')}
-                                    </div>
-                                ` : ''}
-                            </div>
-                        `;
+                        return `<div class="bg-white rounded-3xl border border-slate-200 p-5 flex flex-wrap items-center justify-between gap-3 text-xs"><div><p class="font-extrabold text-slate-900">${o.id} • ${o.productName}</p><p class="text-slate-500">${o.qty} ${o.unit} • ${formatRupiah(o.totalPrice)} • ${formatDate(o.createdAt)}</p></div><span class="${meta.badgeClass} px-3 py-1 rounded-full font-extrabold">${meta.label}</span></div>`;
                     }).join('')}
                 </div>
             `;
@@ -1591,26 +1338,14 @@
             const allTimeTotal = sumArr(validOrders, () => true) + sumArr(incomeNotes, () => true);
             return { dailyTotal, weeklyTotal, monthlyTotal, allTimeTotal, dailyCount: validOrders.length + incomeNotes.length, weeklyCount: validOrders.length + incomeNotes.length, monthlyCount: validOrders.length + incomeNotes.length, validCount: validOrders.length + incomeNotes.length };
         }
-        function farmerUpdateOrderStatus(orderId, newStatus) {
-            const db = getDB();
-            const o = db.orders.find(x => x.id === orderId);
-            if (!o) return;
-            o.status = newStatus;
-            saveDB(db);
-            renderNavbar();
-            renderFarmerView();
-            showToast(`Status pesanan ${o.id} diperbarui.`);
-        }
         function renderFarmerView() {
             const main = document.getElementById('app-main');
             const user = syncCurrentUser();
             const db = getDB();
             const myProducts = db.products.filter(p => p.farmerId === user.id);
-            const myOrders = db.orders.filter(o => o.farmerId === user.id).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            const myOrders = db.orders.filter(o => o.farmerId === user.id);
             const myNotes = (db.incomeNotes || []).filter(n => n.farmerId === user.id);
             const metrics = getFarmerRevenueMetrics(myOrders, myNotes);
-            const pendingCount = myOrders.filter(o => o.status === 'pending_approval').length;
-
             main.innerHTML = `
                 <div class="space-y-6 animate-fade-in">
                     <div class="bg-gradient-to-r from-agri-900 to-emerald-600 rounded-3xl p-6 text-white flex flex-wrap items-center justify-between gap-4">
@@ -1628,48 +1363,7 @@
                         <div class="bg-white rounded-3xl border border-slate-200 p-4"><p class="text-xs text-slate-500">Bulanan</p><p class="text-xl font-extrabold text-slate-900">${formatRupiah(metrics.monthlyTotal)}</p></div>
                         <div class="bg-white rounded-3xl border border-slate-200 p-4"><p class="text-xs text-slate-500">Akumulasi</p><p class="text-xl font-extrabold text-harvest-600">${formatRupiah(metrics.allTimeTotal)}</p></div>
                     </div>
-
-                    <!-- Switch Tab Petani: Produk / Pesanan Masuk -->
-                    <div class="flex items-center gap-2">
-                        <button onclick="farmerActiveTab='products'; renderFarmerView();" class="px-4 py-2.5 rounded-2xl text-xs font-extrabold transition ${farmerActiveTab === 'products' ? 'bg-agri-700 text-white shadow' : 'bg-white border border-slate-200 text-slate-700'}">Produk Panen (${myProducts.length})</button>
-                        <button onclick="farmerActiveTab='orders'; renderFarmerView();" class="px-4 py-2.5 rounded-2xl text-xs font-extrabold transition flex items-center gap-1.5 ${farmerActiveTab === 'orders' ? 'bg-harvest-500 text-white shadow' : 'bg-white border border-slate-200 text-slate-700'}">
-                            <span>Pesanan Masuk (${myOrders.length})</span>
-                            ${pendingCount > 0 ? `<span class="px-1.5 py-0.5 rounded-full bg-red-500 text-white text-[10px]">${pendingCount}</span>` : ''}
-                        </button>
-                    </div>
-
-                    ${farmerActiveTab === 'orders' ? `
-                        <div class="space-y-3">
-                            ${myOrders.length === 0 ? `<div class="bg-white rounded-3xl border border-slate-200 p-8 text-center text-xs text-slate-500">Belum ada pesanan masuk.</div>` : myOrders.map(o => {
-                                const meta = getOrderStatusMeta(o.status, o.deliveryMethod);
-                                const isPickup = o.deliveryMethod === 'pickup';
-                                return `
-                                    <div class="bg-white rounded-3xl border border-slate-200 p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-xs">
-                                        <div>
-                                            <div class="flex items-center gap-2 flex-wrap">
-                                                <span class="font-extrabold text-slate-900">${o.id}</span>
-                                                <span class="${meta.badgeClass} px-2.5 py-0.5 rounded-full text-[10px] font-extrabold">${meta.label}</span>
-                                                <span class="px-2 py-0.5 rounded-lg text-[10px] font-bold ${isPickup ? 'bg-harvest-50 text-harvest-600' : 'bg-sky-50 text-sky-700'}">${isPickup ? 'Ambil (COD)' : 'Antar (Transfer)'}</span>
-                                            </div>
-                                            <p class="font-bold text-slate-800 mt-1">${o.productName} (${o.qty} ${o.unit}) • <span class="text-agri-700">${formatRupiah(o.totalPrice)}</span></p>
-                                            <p class="text-slate-500">Pembeli: ${o.recipientName} (${o.recipientPhone}) • ${o.deliveryAddress}</p>
-                                        </div>
-                                        <div class="flex items-center gap-2 shrink-0">
-                                            <select onchange="farmerUpdateOrderStatus('${o.id}', this.value)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white font-bold text-xs">
-                                                <option value="pending_approval" ${o.status === 'pending_approval' ? 'selected' : ''}>Diproses</option>
-                                                <option value="processing" ${o.status === 'processing' ? 'selected' : ''}>Dikemas</option>
-                                                <option value="ready" ${o.status === 'ready' ? 'selected' : ''}>${isPickup ? 'Siap Diambil' : 'Sedang Diantar'}</option>
-                                                <option value="delivered" ${o.status === 'delivered' ? 'selected' : ''}>Selesai</option>
-                                                <option value="cancelled" ${o.status === 'cancelled' ? 'selected' : ''}>Dibatalkan</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                `;
-                            }).join('')}
-                        </div>
-                    ` : `
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">${myProducts.map(p => renderProductCardHTML(p, null, true)).join('')}</div>
-                    `}
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">${myProducts.map(p => renderProductCardHTML(p, null, true)).join('')}</div>
                 </div>
             `;
             lucide.createIcons();
@@ -1709,11 +1403,10 @@
                 const prod = db.products.find(p => p.id === existingId);
                 if (prod) Object.assign(prod, { name, category, kecamatan, price, unit, stock, description });
             } else {
-                db.products.unshift({ id: 'prod-' + Date.now(), farmerId: user.id, name, category, kecamatan, price, unit, stock, sold: 0, image: getFallbackImage(category), description, status: 'approved', createdAt: Date.now() });
+                db.products.unshift({ id: 'prod-' + Date.now(), farmerId: user.id, name, category, kecamatan, price, unit, stock, sold: 0, image: getFallbackImage(category), description, status: 'pending', createdAt: Date.now() });
             }
             saveDB(db);
             closeModal();
-            farmerActiveTab = 'products';
             renderFarmerView();
             showToast('Produk panen disimpan!');
         }
@@ -1756,7 +1449,7 @@
             if (!user || user.role !== 'admin') {
                 currentView = 'home';
                 openAuthModal('login', 'admin');
-                showToast('Akses panel Admin khusus untuk akun Admin yang sudah login.', 'error');
+                showToast('Akses panel Admin khusus untuk akun Admin yang sudah login dan terdaftar.', 'error');
                 return null;
             }
             return user;
@@ -1802,9 +1495,11 @@
         function renderAdminView() {
             const adminUser = ensureAdminAccess();
             if (!adminUser) return;
+
             const main = document.getElementById('app-main');
             const db = getDB();
             const stats = computeAdminStats(db);
+
             const tabs = [
                 { id: 'overview', label: 'Ringkasan', icon: 'layout-dashboard', count: null },
                 { id: 'users', label: 'Akun & Blokir', icon: 'users', count: db.users.filter(u => u.role !== 'admin').length },
@@ -1812,55 +1507,399 @@
                 { id: 'orders', label: 'Semua Pesanan', icon: 'shopping-bag', count: db.orders.length },
                 { id: 'finance', label: 'Keuangan & Audit', icon: 'wallet', count: (db.incomeNotes || []).length + (db.expenses || []).length },
             ];
+
             main.innerHTML = `
                 <div class="space-y-6 animate-fade-in">
+                    <!-- Admin Hero Header -->
                     <div class="bg-gradient-to-br from-slate-900 via-purple-950 to-agri-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl border border-white/10">
                         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
                             <div class="space-y-2">
                                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-purple-200 text-[11px] font-extrabold uppercase tracking-wider">
-                                    <i data-lucide="shield-check" class="w-3.5 h-3.5 text-amber-300"></i> Super Admin Control Center • Kab. OKU
+                                    <i data-lucide="shield-check" class="w-3.5 h-3.5 text-amber-300"></i>
+                                    Super Admin Control Center • Kab. OKU
                                 </div>
                                 <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Panel Administrasi Terpadu AgriConnect</h1>
+                                <p class="text-xs sm:text-sm text-slate-300 max-w-2xl">
+                                    Login terverifikasi: <strong class="text-white">${adminUser.name}</strong> (${adminUser.email}). Kontrol penuh atas akun pembeli &amp; petani, blokir/buka blokir, moderasi produk, status pesanan, catatan keuangan, dan backup data.
+                                </p>
                             </div>
                             <div class="flex flex-wrap gap-2.5 shrink-0">
                                 <button onclick="openUserBiodataModal(true)" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-extrabold text-xs flex items-center gap-1.5 border border-white/20 transition">
                                     <i data-lucide="user-pen" class="w-4 h-4"></i> Edit Profil Admin
+                                </button>
+                                <button onclick="openAdminCreateAccountModal()" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold text-xs flex items-center gap-1.5 shadow-md transition">
+                                    <i data-lucide="user-plus" class="w-4 h-4"></i> Buat Akun Baru
                                 </button>
                                 <button onclick="downloadAdminSummaryPDF()" class="px-4 py-2.5 rounded-xl bg-harvest-500 hover:bg-harvest-600 text-white font-extrabold text-xs flex items-center gap-1.5 shadow-md transition">
                                     <i data-lucide="file-text" class="w-4 h-4"></i> Laporan PDF
                                 </button>
                             </div>
                         </div>
+
+                        <!-- KPI Strip -->
+                        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mt-6">
+                            <div class="bg-white/10 backdrop-blur-xs rounded-2xl p-3.5 border border-white/10">
+                                <p class="text-[11px] text-slate-300">Pembeli</p>
+                                <p class="text-xl font-extrabold text-white mt-0.5">${stats.buyersCount}</p>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-xs rounded-2xl p-3.5 border border-white/10">
+                                <p class="text-[11px] text-slate-300">Petani / Penjual</p>
+                                <p class="text-xl font-extrabold text-emerald-300 mt-0.5">${stats.farmersCount}</p>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-xs rounded-2xl p-3.5 border border-white/10">
+                                <p class="text-[11px] text-slate-300">Akun Diblokir</p>
+                                <p class="text-xl font-extrabold text-rose-300 mt-0.5">${stats.blockedCount}</p>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-xs rounded-2xl p-3.5 border border-white/10">
+                                <p class="text-[11px] text-slate-300">Produk Pending</p>
+                                <p class="text-xl font-extrabold text-amber-300 mt-0.5">${stats.pendingProductsCount}</p>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-xs rounded-2xl p-3.5 border border-white/10">
+                                <p class="text-[11px] text-slate-300">Total Pesanan</p>
+                                <p class="text-xl font-extrabold text-sky-300 mt-0.5">${stats.totalOrders}</p>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-xs rounded-2xl p-3.5 border border-white/10">
+                                <p class="text-[11px] text-slate-300">Volume Transaksi</p>
+                                <p class="text-sm sm:text-base font-extrabold text-amber-200 mt-1 truncate">${formatRupiah(stats.grossVolume)}</p>
+                            </div>
+                        </div>
                     </div>
+
+                    <!-- Navigation Tabs -->
                     <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
                         ${tabs.map(t => {
                             const active = adminActiveTab === t.id;
-                            return `<button onclick="adminActiveTab='${t.id}'; renderAdminView();" class="px-4 py-2.5 rounded-2xl text-xs font-extrabold flex items-center gap-2 shrink-0 transition border ${active ? 'bg-slate-900 text-white border-slate-900 shadow-md' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}"><i data-lucide="${t.icon}" class="w-4 h-4"></i><span>${t.label}</span>${t.count !== null ? `<span class="px-2 py-0.5 rounded-full text-[10px] ${active ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-700'}">${t.count}</span>` : ''}</button>`;
+                            return `
+                                <button onclick="adminActiveTab='${t.id}'; renderAdminView();" class="px-4 py-2.5 rounded-2xl text-xs font-extrabold flex items-center gap-2 shrink-0 transition border ${active ? 'bg-slate-900 text-white border-slate-900 shadow-md' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}">
+                                    <i data-lucide="${t.icon}" class="w-4 h-4"></i>
+                                    <span>${t.label}</span>
+                                    ${t.count !== null ? `<span class="px-2 py-0.5 rounded-full text-[10px] ${active ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-700'}">${t.count}</span>` : ''}
+                                </button>
+                            `;
                         }).join('')}
                     </div>
-                    <div id="admin-tab-content">${renderAdminTabBody(db, stats)}</div>
+
+                    <!-- Tab Content -->
+                    <div id="admin-tab-content">
+                        ${renderAdminTabBody(db, stats)}
+                    </div>
                 </div>
             `;
             lucide.createIcons();
         }
 
         function renderAdminTabBody(db, stats) {
-            if (adminActiveTab === 'orders') {
-                return `
-                    <div class="bg-white rounded-3xl border border-slate-200 p-5 space-y-3 text-xs">
-                        ${db.orders.map(o => {
-                            const meta = getOrderStatusMeta(o.status, o.deliveryMethod);
-                            return `<div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-2xl border border-slate-100"><div><strong>${o.id}</strong> • ${o.productName} (${o.qty} ${o.unit}) • ${formatRupiah(o.totalPrice)}</div><span class="${meta.badgeClass} px-2.5 py-0.5 rounded-full text-[10px] font-extrabold">${meta.label}</span></div>`;
+            if (adminActiveTab === 'users') return renderAdminUsersTab(db);
+            if (adminActiveTab === 'products') return renderAdminProductsTab(db);
+            if (adminActiveTab === 'orders') return renderAdminOrdersTab(db);
+            if (adminActiveTab === 'finance') return renderAdminFinanceTab(db);
+            return renderAdminOverviewTab(db, stats);
+        }
+
+        function renderAdminOverviewTab(db, stats) {
+            const recentOrders = [...db.orders].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 5);
+            const pendingProds = db.products.filter(p => p.status === 'pending');
+
+            return `
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                    <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 p-5 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-sm font-extrabold text-slate-900 flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4 text-amber-500"></i> Antrean Moderasi Produk (${pendingProds.length})</h2>
+                            <button onclick="adminActiveTab='products'; renderAdminView();" class="text-xs font-bold text-agri-700 hover:underline">Kelola Semua →</button>
+                        </div>
+                        ${pendingProds.length === 0 ? `
+                            <div class="p-6 text-center bg-slate-50 rounded-2xl text-xs text-slate-500">Semua produk sudah dimoderasi.</div>
+                        ` : pendingProds.map(p => {
+                            const farmer = db.users.find(u => u.id === p.farmerId);
+                            return `
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-2xl border border-slate-100 bg-slate-50/70">
+                                    <div class="flex items-center gap-3 min-w-0">
+                                        <img src="${p.image}" onerror="this.onerror=null;this.src='${getFallbackImage(p.category)}';" class="w-12 h-12 rounded-xl object-cover shrink-0" />
+                                        <div class="min-w-0">
+                                            <p class="text-xs font-extrabold text-slate-900 truncate">${p.name}</p>
+                                            <p class="text-[11px] text-slate-500">${farmer ? farmer.name : 'Petani'} • ${formatRupiah(p.price)}/${p.unit}</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-1.5 shrink-0">
+                                        <button onclick="moderateProduct('${p.id}', 'approved')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold">Setujui</button>
+                                        <button onclick="moderateProduct('${p.id}', 'rejected')" class="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-[11px] font-extrabold">Tolak</button>
+                                    </div>
+                                </div>
+                            `;
                         }).join('')}
                     </div>
-                `;
-            }
-            return `
-                <div class="bg-white rounded-3xl border border-slate-200 p-5 space-y-3 text-xs">
-                    <h2 class="text-sm font-extrabold text-slate-900">Ringkasan Sistem</h2>
-                    <p>Total Pembeli: <strong>${stats.buyersCount}</strong> • Petani: <strong>${stats.farmersCount}</strong> • Produk: <strong>${stats.totalProducts}</strong> • Pesanan: <strong>${stats.totalOrders}</strong></p>
+
+                    <div class="lg:col-span-5 space-y-5">
+                        <div class="bg-white rounded-3xl border border-slate-200 p-5 space-y-3">
+                            <h2 class="text-sm font-extrabold text-slate-900 flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-agri-600"></i> Sebaran Akun Kecamatan OKU</h2>
+                            <div class="space-y-2.5">
+                                ${stats.topKecamatan.map(([kec, count]) => {
+                                    const pct = stats.totalUsers ? Math.round((count / stats.totalUsers) * 100) : 0;
+                                    return `
+                                        <div class="text-xs">
+                                            <div class="flex justify-between font-semibold text-slate-700 mb-1"><span>Kec. ${kec}</span><span>${count} akun (${pct}%)</span></div>
+                                            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-agri-600 rounded-full" style="width:${Math.max(6, pct)}%"></div></div>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-3xl border border-slate-200 p-5 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h2 class="text-sm font-extrabold text-slate-900">Transaksi Terbaru</h2>
+                                <button onclick="adminActiveTab='orders'; renderAdminView();" class="text-xs font-bold text-agri-700 hover:underline">Lihat →</button>
+                            </div>
+                            <div class="space-y-2 text-xs">
+                                ${recentOrders.map(o => `
+                                    <div class="flex items-center justify-between py-2 border-b border-slate-100 last:border-0">
+                                        <div class="min-w-0 pr-2"><p class="font-bold text-slate-900 truncate">${o.id} • ${o.productName}</p><p class="text-[11px] text-slate-500">${o.recipientName}</p></div>
+                                        <span class="font-extrabold text-agri-700 shrink-0">${formatRupiah(o.totalPrice)}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
                 </div>
             `;
+        }
+
+        function renderAdminUsersTab(db) {
+            let users = [...db.users];
+            if (adminUserRoleFilter !== 'ALL') users = users.filter(u => u.role === adminUserRoleFilter);
+            if (adminUserStatusFilter === 'BLOCKED') users = users.filter(u => !!u.blocked);
+            if (adminUserStatusFilter === 'ACTIVE') users = users.filter(u => !u.blocked);
+            if (adminUserSearch.trim()) {
+                const q = adminUserSearch.trim().toLowerCase();
+                users = users.filter(u =>
+                    (u.name || '').toLowerCase().includes(q) ||
+                    (u.email || '').toLowerCase().includes(q) ||
+                    (u.phone || '').toLowerCase().includes(q) ||
+                    (u.nik || '').toLowerCase().includes(q) ||
+                    (u.kecamatan || '').toLowerCase().includes(q)
+                );
+            }
+
+            return `
+                <div class="bg-white rounded-3xl border border-slate-200 p-5 space-y-4">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                        <div>
+                            <h2 class="text-base font-extrabold text-slate-900">Manajemen Seluruh Akun Terdaftar (${users.length})</h2>
+                            <p class="text-xs text-slate-500">Akses penuh edit biodata, ganti peran, reset password, blokir/buka blokir akun pembeli &amp; petani, atau hapus akun.</p>
+                        </div>
+                        <button onclick="openAdminCreateAccountModal()" class="px-4 py-2 rounded-xl bg-agri-600 hover:bg-agri-700 text-white text-xs font-extrabold inline-flex items-center gap-1.5 shrink-0">
+                            <i data-lucide="user-plus" class="w-4 h-4"></i> Tambah Akun
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+                        <input type="text" value="${adminUserSearch}" oninput="adminUserSearch=this.value; renderAdminView();" placeholder="Cari nama, email, NIK, HP, kec..." class="md:col-span-2 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+                        <select onchange="adminUserRoleFilter=this.value; renderAdminView();" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+                            <option value="ALL" ${adminUserRoleFilter === 'ALL' ? 'selected' : ''}>Semua Peran</option>
+                            <option value="pembeli" ${adminUserRoleFilter === 'pembeli' ? 'selected' : ''}>Pembeli</option>
+                            <option value="petani" ${adminUserRoleFilter === 'petani' ? 'selected' : ''}>Petani / Penjual</option>
+                            <option value="admin" ${adminUserRoleFilter === 'admin' ? 'selected' : ''}>Admin</option>
+                        </select>
+                        <select onchange="adminUserStatusFilter=this.value; renderAdminView();" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+                            <option value="ALL" ${adminUserStatusFilter === 'ALL' ? 'selected' : ''}>Semua Status</option>
+                            <option value="ACTIVE" ${adminUserStatusFilter === 'ACTIVE' ? 'selected' : ''}>Aktif</option>
+                            <option value="BLOCKED" ${adminUserStatusFilter === 'BLOCKED' ? 'selected' : ''}>Diblokir</option>
+                        </select>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead>
+                                <tr class="border-b border-slate-200 text-slate-500 uppercase text-[10px] tracking-wider">
+                                    <th class="py-3 px-3">Pengguna</th>
+                                    <th class="py-3 px-3">Peran</th>
+                                    <th class="py-3 px-3">Kontak &amp; Wilayah</th>
+                                    <th class="py-3 px-3">Status</th>
+                                    <th class="py-3 px-3 text-right">Aksi Admin</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                ${users.length === 0 ? `<tr><td colspan="5" class="py-8 text-center text-slate-400">Tidak ada akun yang cocok dengan filter.</td></tr>` : users.map(u => {
+                                    const isSelf = currentUser && currentUser.id === u.id;
+                                    const roleBadge = u.role === 'admin' ? 'bg-purple-100 text-purple-800' : u.role === 'petani' ? 'bg-agri-100 text-agri-800' : 'bg-harvest-100 text-harvest-600';
+                                    return `
+                                        <tr class="hover:bg-slate-50/80 transition">
+                                            <td class="py-3 px-3">
+                                                <div class="flex items-center gap-2.5">
+                                                    <img src="${u.avatar || getDefaultAvatar(u.role)}" onerror="this.onerror=null;this.src='${getDefaultAvatar(u.role)}';" class="w-9 h-9 rounded-xl object-cover shrink-0" />
+                                                    <div class="min-w-0">
+                                                        <p class="font-extrabold text-slate-900 truncate">${u.name} ${isSelf ? '<span class="text-[10px] text-purple-600">(Anda)</span>' : ''}</p>
+                                                        <p class="text-[11px] text-slate-500 truncate">${u.email}</p>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="py-3 px-3">
+                                                <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase ${roleBadge}">${u.role}</span>
+                                                ${u.role === 'petani' && u.farmName && u.farmName !== '-' ? `<p class="text-[10px] text-slate-500 mt-1 truncate max-w-[160px]">${u.farmName}</p>` : ''}
+                                            </td>
+                                            <td class="py-3 px-3">
+                                                <p class="font-semibold text-slate-800">${u.phone || '-'}</p>
+                                                <p class="text-[11px] text-slate-500">Kec. ${u.kecamatan || '-'}</p>
+                                            </td>
+                                            <td class="py-3 px-3">
+                                                ${u.blocked
+                                                    ? '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-red-100 text-red-700"><i data-lucide="ban" class="w-3 h-3"></i> Diblokir</span>'
+                                                    : '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-700"><i data-lucide="check-circle-2" class="w-3 h-3"></i> Aktif</span>'
+                                                }
+                                            </td>
+                                            <td class="py-3 px-3 text-right">
+                                                <div class="inline-flex items-center gap-1.5 flex-wrap justify-end">
+                                                    <button onclick="openAdminEditUserModal('${u.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-[11px]">Edit</button>
+                                                    <button onclick="closeModal(); openChatWithUser('${u.id}');" class="px-2.5 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 font-bold text-[11px]">Chat</button>
+                                                    ${!isSelf ? `
+                                                        <button onclick="toggleAdminBlockUser('${u.id}')" class="px-2.5 py-1.5 rounded-lg font-extrabold text-[11px] ${u.blocked ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : 'bg-amber-100 hover:bg-amber-200 text-amber-900'}">${u.blocked ? 'Buka Blokir' : 'Blokir'}</button>
+                                                        <button onclick="deleteAdminUser('${u.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 font-bold text-[11px]">Hapus</button>
+                                                    ` : ''}
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    `;
+                                }).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderAdminProductsTab(db) {
+            let prods = [...db.products];
+            if (adminProductStatusFilter !== 'ALL') prods = prods.filter(p => p.status === adminProductStatusFilter);
+            if (adminProductSearch.trim()) {
+                const q = adminProductSearch.trim().toLowerCase();
+                prods = prods.filter(p => (p.name || '').toLowerCase().includes(q) || (p.kecamatan || '').toLowerCase().includes(q));
+            }
+
+            return `
+                <div class="bg-white rounded-3xl border border-slate-200 p-5 space-y-4">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                        <h2 class="text-base font-extrabold text-slate-900">Moderasi &amp; Kontrol Produk (${prods.length})</h2>
+                        <div class="flex flex-wrap gap-2">
+                            <input type="text" value="${adminProductSearch}" oninput="adminProductSearch=this.value; renderAdminView();" placeholder="Cari produk / kecamatan..." class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs" />
+                            <select onchange="adminProductStatusFilter=this.value; renderAdminView();" class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+                                <option value="ALL" ${adminProductStatusFilter === 'ALL' ? 'selected' : ''}>Semua Status</option>
+                                <option value="pending" ${adminProductStatusFilter === 'pending' ? 'selected' : ''}>Pending</option>
+                                <option value="approved" ${adminProductStatusFilter === 'approved' ? 'selected' : ''}>Approved</option>
+                                <option value="rejected" ${adminProductStatusFilter === 'rejected' ? 'selected' : ''}>Rejected</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        ${prods.map(p => {
+                            const farmer = db.users.find(u => u.id === p.farmerId);
+                            const badge = p.status === 'approved' ? 'bg-emerald-100 text-emerald-800' : p.status === 'rejected' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-800';
+                            return `
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl border border-slate-200/80 text-xs">
+                                    <div class="flex items-center gap-3 min-w-0">
+                                        <img src="${p.image}" onerror="this.onerror=null;this.src='${getFallbackImage(p.category)}';" class="w-14 h-14 rounded-xl object-cover shrink-0" />
+                                        <div class="min-w-0">
+                                            <div class="flex items-center gap-2 flex-wrap">
+                                                <p class="font-extrabold text-slate-900 truncate">${p.name}</p>
+                                                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase ${badge}">${p.status}</span>
+                                            </div>
+                                            <p class="text-slate-500 mt-0.5">${farmer ? farmer.name : 'Petani'} • Kec. ${p.kecamatan} • ${formatRupiah(p.price)}/${p.unit} • Stok: <strong>${p.stock}</strong></p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-1.5 flex-wrap shrink-0">
+                                        <button onclick="moderateProduct('${p.id}', 'approved')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold">Setujui</button>
+                                        <button onclick="moderateProduct('${p.id}', 'rejected')" class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold">Tolak</button>
+                                        <button onclick="openAdminEditProductModal('${p.id}')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold">Edit</button>
+                                        <button onclick="deleteAdminProduct('${p.id}')" class="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 font-bold">Hapus</button>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderAdminOrdersTab(db) {
+            let orders = [...db.orders].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            if (adminOrderStatusFilter !== 'ALL') orders = orders.filter(o => o.status === adminOrderStatusFilter);
+            if (adminOrderSearch.trim()) {
+                const q = adminOrderSearch.trim().toLowerCase();
+                orders = orders.filter(o => (o.id || '').toLowerCase().includes(q) || (o.productName || '').toLowerCase().includes(q) || (o.recipientName || '').toLowerCase().includes(q));
+            }
+
+            return `
+                <div class="bg-white rounded-3xl border border-slate-200 p-5 space-y-4">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                        <h2 class="text-base font-extrabold text-slate-900">Kontrol Seluruh Pesanan (${orders.length})</h2>
+                        <div class="flex flex-wrap gap-2">
+                            <input type="text" value="${adminOrderSearch}" oninput="adminOrderSearch=this.value; renderAdminView();" placeholder="Cari ID / produk / pembeli..." class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs" />
+                            <select onchange="adminOrderStatusFilter=this.value; renderAdminView();" class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+                                <option value="ALL" ${adminOrderStatusFilter === 'ALL' ? 'selected' : ''}>Semua Status</option>
+                                <option value="pending_approval" ${adminOrderStatusFilter === 'pending_approval' ? 'selected' : ''}>Menunggu Persetujuan</option>
+                                <option value="processing" ${adminOrderStatusFilter === 'processing' ? 'selected' : ''}>Dikemas / Diproses</option>
+                                <option value="ready" ${adminOrderStatusFilter === 'ready' ? 'selected' : ''}>Siap Diambil / Diantar</option>
+                                <option value="delivered" ${adminOrderStatusFilter === 'delivered' ? 'selected' : ''}>Selesai</option>
+                                <option value="cancelled" ${adminOrderStatusFilter === 'cancelled' ? 'selected' : ''}>Dibatalkan</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="space-y-2.5 text-xs">
+                        ${orders.map(o => {
+                            const meta = getOrderStatusMeta(o.status, o.deliveryMethod);
+                            return `
+                                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 p-4 rounded-2xl border border-slate-200/80">
+                                    <div>
+                                        <div class="flex items-center gap-2 flex-wrap">
+                                            <span class="font-extrabold text-slate-900">${o.id}</span>
+                                            <span class="${meta.badgeClass} px-2.5 py-0.5 rounded-full text-[10px] font-extrabold">${meta.label}</span>
+                                        </div>
+                                        <p class="text-slate-700 font-semibold mt-1">${o.productName} (${o.qty} ${o.unit}) • <span class="text-agri-700 font-extrabold">${formatRupiah(o.totalPrice)}</span></p>
+                                        <p class="text-slate-500">Pembeli: ${o.recipientName} (${o.recipientPhone}) • ${formatDate(o.createdAt)}</p>
+                                    </div>
+                                    <div class="flex items-center gap-2 shrink-0">
+                                        <select onchange="adminUpdateOrderStatus('${o.id}', this.value)" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white font-semibold">
+                                            <option value="pending_approval" ${o.status === 'pending_approval' ? 'selected' : ''}>Menunggu Persetujuan</option>
+                                            <option value="processing" ${o.status === 'processing' ? 'selected' : ''}>Dikemas / Diproses</option>
+                                            <option value="ready" ${o.status === 'ready' ? 'selected' : ''}>Siap Diambil / Diantar</option>
+                                            <option value="delivered" ${o.status === 'delivered' ? 'selected' : ''}>Selesai</option>
+                                            <option value="cancelled" ${o.status === 'cancelled' ? 'selected' : ''}>Dibatalkan</option>
+                                        </select>
+                                        <button onclick="deleteAdminOrder('${o.id}')" class="px-3 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 font-bold">Hapus</button>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderAdminFinanceTab(db) {
+            const notes = db.incomeNotes || [];
+            const expenses = db.expenses || [];
+            const totalNotes = notes.reduce((s, n) => s + (Number(n.amount) || 0), 0);
+            const totalExpenses = expenses.reduce((s, e) => s + (Number(e.amount) || 0), 0);
+            return `
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 text-xs">
+                    <div class="bg-white rounded-3xl border border-slate-200 p-5 space-y-3">
+                        <div class="flex items-center justify-between"><h3 class="text-sm font-extrabold text-slate-900">Catatan Pemasukan Petani (${notes.length})</h3><span class="font-extrabold text-agri-700">${formatRupiah(totalNotes)}</span></div>
+                        ${notes.map(n => `<div class="flex justify-between items-center py-2 border-b border-slate-100"><div><p class="font-bold text-slate-900">${n.title}</p><p class="text-slate-500">${formatDateOnly(n.createdAt)}</p></div><span class="font-extrabold text-agri-700">${formatRupiah(n.amount)}</span></div>`).join('')}
+                    </div>
+                    <div class="bg-white rounded-3xl border border-slate-200 p-5 space-y-3">
+                        <div class="flex items-center justify-between"><h3 class="text-sm font-extrabold text-slate-900">Catatan Pengeluaran Petani (${expenses.length})</h3><span class="font-extrabold text-rose-600">${formatRupiah(totalExpenses)}</span></div>
+                        ${expenses.map(e => `<div class="flex justify-between items-center py-2 border-b border-slate-100"><div><p class="font-bold text-slate-900">${e.title}</p><p class="text-slate-500">${e.expenseCategory || '-'}</p></div><span class="font-extrabold text-rose-600">${formatRupiah(e.amount)}</span></div>`).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function resetDemoDatabase() {
+            if (!ensureAdminAccess()) return;
+            const seed = createSeedDB();
+            localStorage.setItem(DB_KEY, JSON.stringify(seed));
+            renderAdminView();
+            renderNavbar();
+            showToast('Database direset ke data awal Kab. OKU.');
         }
 
         function downloadAdminSummaryPDF() {
@@ -1874,11 +1913,22 @@
             doc.text('AGRICONNECT OKU - LAPORAN ADMINISTRASI', 14, 20);
             doc.setFontSize(10);
             doc.text(`Pembeli: ${stats.buyersCount} | Petani: ${stats.farmersCount} | Diblokir: ${stats.blockedCount}`, 14, 32);
-            doc.text(`Produk: ${stats.totalProducts} | Pesanan: ${stats.totalOrders}`, 14, 40);
+            doc.text(`Produk: ${stats.totalProducts} (Pending: ${stats.pendingProductsCount})`, 14, 40);
+            doc.text(`Pesanan: ${stats.totalOrders} | Volume: ${formatRupiah(stats.grossVolume)}`, 14, 48);
             doc.save(`Laporan-Admin-AgriConnect-OKU-${new Date().toISOString().slice(0, 10)}.pdf`);
             showToast('Laporan PDF Admin diunduh.');
         }
 
+        function moderateProduct(id, status) {
+            if (!ensureAdminAccess()) return;
+            const db = getDB();
+            const p = db.products.find(x => x.id === id);
+            if (p) p.status = status;
+            saveDB(db);
+            renderAdminView();
+            renderNavbar();
+            showToast(`Produk ${status}.`);
+        }
         function getPrimaryAdminUser(db) {
             return (db.users || []).find(u => u.role === 'admin') || null;
         }
@@ -1906,32 +1956,159 @@
             openChatModal();
         }
         function switchChatPeer(peerId) {
+            const user = syncCurrentUser();
+            const db = getDB();
+            const peer = db.users.find(u => u.id === peerId);
             activeChatPeerId = peerId;
+            if (user && peer && peer.role === 'admin' && user.role !== 'admin') {
+                activeChatChannel = 'complaint';
+            } else if (user && user.role === 'admin' && peer && peer.role !== 'admin') {
+                const hasComplaint = (db.messages || []).some(m => m.channel === 'complaint' && ((m.senderId === user.id && m.receiverId === peerId) || (m.senderId === peerId && m.receiverId === user.id)));
+                activeChatChannel = hasComplaint ? 'complaint' : 'direct';
+            } else {
+                activeChatChannel = 'direct';
+            }
             openChatModal();
         }
         function openChatModal() {
             const user = syncCurrentUser();
             if (!user) return openAuthModal('login', 'pembeli');
             const db = getDB();
+            const admin = getPrimaryAdminUser(db);
             const allPeers = db.users.filter(u => u.id !== user.id);
-            if (!activeChatPeerId && allPeers.length) activeChatPeerId = allPeers[0].id;
+            const q = (chatPeerSearch || '').trim().toLowerCase();
+            const filteredPeers = q
+                ? allPeers.filter(u => (u.name || '').toLowerCase().includes(q) || (u.role || '').toLowerCase().includes(q) || (u.kecamatan || '').toLowerCase().includes(q))
+                : allPeers;
+
+            if (!activeChatPeerId && allPeers.length) {
+                activeChatPeerId = (user.role !== 'admin' && admin) ? admin.id : allPeers[0].id;
+            }
             const peer = db.users.find(u => u.id === activeChatPeerId) || allPeers[0] || null;
-            const threadMsgs = (db.messages || []).filter(m => (m.senderId === user.id && m.receiverId === activeChatPeerId) || (m.senderId === activeChatPeerId && m.receiverId === user.id)).sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+            if (peer) activeChatPeerId = peer.id;
+
+            const threadMsgs = (db.messages || [])
+                .filter(m => (m.senderId === user.id && m.receiverId === activeChatPeerId) || (m.senderId === activeChatPeerId && m.receiverId === user.id))
+                .sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+
+            const complaintCountForUser = (db.messages || []).filter(m => m.channel === 'complaint' && (m.senderId === user.id || m.receiverId === user.id)).length;
+            const userOrders = (db.orders || []).filter(o => user.role === 'admin' ? true : (o.buyerId === user.id || o.farmerId === user.id)).slice(0, 15);
+            const isPeerAdmin = peer && peer.role === 'admin';
+            const showComplaintMode = activeChatChannel === 'complaint' || (isPeerAdmin && user.role !== 'admin');
+
             openModal(`
-                <div class="p-5 space-y-4">
-                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                        <h2 class="text-base font-extrabold">Chat dengan ${peer ? peer.name : 'Pengguna'}</h2>
-                        <button onclick="closeModal()" class="p-2 rounded-xl hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+                <div class="flex flex-col max-h-[88vh]">
+                    <div class="bg-gradient-to-r from-agri-900 via-agri-700 to-emerald-600 px-5 py-4 text-white flex items-center justify-between gap-3 rounded-t-3xl">
+                        <div>
+                            <p class="text-[10px] font-extrabold uppercase tracking-wider text-amber-200">Pusat Komunikasi • Pembeli, Penjual &amp; Admin</p>
+                            <h2 class="text-base sm:text-lg font-extrabold">Chat AgriConnect OKU</h2>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            ${user.role !== 'admin' && admin ? `
+                                <button type="button" onclick="openComplaintChatWithAdmin(activeChatOrderId, activeChatProductId)" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-[11px] font-extrabold flex items-center gap-1">
+                                    <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i> Keluhan ke Admin
+                                </button>
+                            ` : ''}
+                            <button onclick="closeModal()" class="p-2 rounded-xl bg-white/15 hover:bg-white/25 text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+                        </div>
                     </div>
-                    <div class="max-h-64 overflow-y-auto bg-slate-50 p-3 rounded-2xl space-y-2 text-xs">
-                        ${threadMsgs.map(m => `<div class="p-2.5 rounded-xl max-w-[80%] ${m.senderId === user.id ? 'bg-agri-600 text-white ml-auto' : 'bg-white border border-slate-200 text-slate-800'}">${m.text}</div>`).join('')}
+
+                    <div class="grid grid-cols-1 md:grid-cols-12 flex-1 min-h-0">
+                        <!-- Sidebar Kontak -->
+                        <div class="md:col-span-5 border-b md:border-b-0 md:border-r border-slate-200 p-3 space-y-2.5 bg-slate-50/70 overflow-y-auto max-h-48 md:max-h-[460px]">
+                            <input type="text" value="${chatPeerSearch}" oninput="chatPeerSearch=this.value; openChatModal();" placeholder="Cari pembeli, penjual, admin..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white" />
+                            ${user.role !== 'admin' && admin ? `
+                                <button type="button" onclick="openComplaintChatWithAdmin()" class="w-full text-left p-2.5 rounded-2xl border ${activeChatPeerId === admin.id && activeChatChannel === 'complaint' ? 'bg-amber-50 border-amber-400 ring-1 ring-amber-400' : 'bg-white border-amber-200 hover:bg-amber-50/50'} transition flex items-center gap-2.5">
+                                    <div class="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0"><i data-lucide="shield-alert" class="w-4 h-4"></i></div>
+                                    <div class="min-w-0 flex-1">
+                                        <p class="text-xs font-extrabold text-slate-900 truncate">Bantuan &amp; Keluhan Admin</p>
+                                        <p class="text-[10px] text-amber-700 font-semibold truncate">Saluran resmi pengaduan (${complaintCountForUser})</p>
+                                    </div>
+                                </button>
+                            ` : ''}
+                            <div class="space-y-1.5">
+                                ${filteredPeers.map(u => {
+                                    const isSelected = peer && u.id === peer.id;
+                                    const uCount = (db.messages || []).filter(m => (m.senderId === user.id && m.receiverId === u.id) || (m.senderId === u.id && m.receiverId === user.id)).length;
+                                    const uComplaints = (db.messages || []).filter(m => m.channel === 'complaint' && ((m.senderId === user.id && m.receiverId === u.id) || (m.senderId === u.id && m.receiverId === user.id))).length;
+                                    const roleTag = u.role === 'admin' ? 'bg-purple-100 text-purple-800' : u.role === 'petani' ? 'bg-agri-100 text-agri-800' : 'bg-harvest-100 text-harvest-600';
+                                    return `
+                                        <button type="button" onclick="switchChatPeer('${u.id}')" class="w-full text-left p-2.5 rounded-2xl border transition flex items-center gap-2.5 ${isSelected ? 'bg-agri-50 border-agri-400 ring-1 ring-agri-400' : 'bg-white border-slate-200/80 hover:bg-slate-50'}">
+                                            <img src="${u.avatar || getDefaultAvatar(u.role)}" onerror="this.onerror=null;this.src='${getDefaultAvatar(u.role)}';" class="w-9 h-9 rounded-xl object-cover shrink-0" />
+                                            <div class="min-w-0 flex-1">
+                                                <div class="flex items-center justify-between gap-1">
+                                                    <p class="text-xs font-extrabold text-slate-900 truncate">${u.name}</p>
+                                                    <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded ${roleTag}">${u.role}</span>
+                                                </div>
+                                                <p class="text-[10px] text-slate-500 truncate">${uComplaints > 0 ? `⚠ ${uComplaints} keluhan • ` : ''}${uCount} pesan</p>
+                                            </div>
+                                        </button>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Area Percakapan -->
+                        <div class="md:col-span-7 flex flex-col p-4 space-y-3 min-h-[320px] max-h-[460px]">
+                            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+                                <div>
+                                    <h3 class="text-sm font-extrabold text-slate-900">${peer ? peer.name : 'Pilih Kontak'}</h3>
+                                    <p class="text-[10px] text-slate-500">${peer ? `${peer.role.toUpperCase()} • Kec. ${peer.kecamatan || 'OKU'}` : ''}</p>
+                                </div>
+                                <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl text-[10px] font-extrabold">
+                                    <button type="button" onclick="activeChatChannel='direct'; openChatModal();" class="px-2.5 py-1 rounded-lg ${!showComplaintMode ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-600'}">Chat Biasa</button>
+                                    <button type="button" onclick="activeChatChannel='complaint'; openChatModal();" class="px-2.5 py-1 rounded-lg ${showComplaintMode ? 'bg-amber-500 text-white shadow-2xs' : 'text-amber-700'}">Keluhan / Tiket</button>
+                                </div>
+                            </div>
+
+                            <div class="flex-1 overflow-y-auto bg-slate-50 p-3 rounded-2xl space-y-2.5 text-xs border border-slate-200/70">
+                                ${threadMsgs.length === 0 ? `
+                                    <div class="text-center py-8 text-slate-400 space-y-1">
+                                        <p class="font-semibold">Belum ada pesan dengan ${peer ? peer.name : 'kontak ini'}.</p>
+                                        <p class="text-[11px]">Gunakan mode <strong>Keluhan / Tiket</strong> jika ingin melaporkan kendala pesanan, kualitas panen, atau akun ke Admin.</p>
+                                    </div>
+                                ` : threadMsgs.map(m => {
+                                    const mine = m.senderId === user.id;
+                                    const isComplaint = m.channel === 'complaint';
+                                    return `
+                                        <div class="p-3 rounded-2xl max-w-[85%] space-y-1 ${mine ? (isComplaint ? 'bg-amber-600 text-white ml-auto' : 'bg-agri-600 text-white ml-auto') : (isComplaint ? 'bg-amber-50 border border-amber-300 text-slate-900' : 'bg-white border border-slate-200 text-slate-800')}">
+                                            <div class="flex items-center gap-1.5 text-[10px] font-extrabold ${mine ? 'text-white/90' : 'text-slate-500'}">
+                                                ${isComplaint ? '<span>⚠ KELUHAN</span>' : '<span>CHAT</span>'}
+                                                ${m.orderId ? `<span>• ${m.orderId}</span>` : ''}
+                                                <span>• ${formatDate(m.timestamp)}</span>
+                                            </div>
+                                            <p class="leading-relaxed">${m.text}</p>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+
+                            <form onsubmit="sendChatMessage(event)" class="space-y-2">
+                                ${showComplaintMode ? `
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                        <select id="chat-complaint-type" class="px-3 py-1.5 rounded-xl border border-amber-300 bg-amber-50/70 text-[11px] font-bold text-amber-950">
+                                            <option value="Keluhan Pesanan">Keluhan Pesanan</option>
+                                            <option value="Kualitas Panen">Kualitas Panen</option>
+                                            <option value="Pembayaran / Refund">Pembayaran / Refund</option>
+                                            <option value="Akun / Moderasi">Akun / Moderasi</option>
+                                        </select>
+                                        <select id="chat-order-ref" onchange="activeChatOrderId=this.value;" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-[11px] text-slate-700">
+                                            <option value="">Terkait Pesanan (Opsional)</option>
+                                            ${userOrders.map(o => `<option value="${o.id}" ${activeChatOrderId === o.id ? 'selected' : ''}>${o.id} — ${o.productName}</option>`).join('')}
+                                        </select>
+                                    </div>
+                                ` : ''}
+                                <div class="flex gap-2">
+                                    <input id="chat-input" type="text" required placeholder="${showComplaintMode ? 'Tuliskan detail keluhan untuk Admin...' : 'Tulis pesan...'}" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+                                    <button type="submit" class="px-4 py-2.5 rounded-xl ${showComplaintMode ? 'bg-amber-600 hover:bg-amber-700' : 'bg-agri-600 hover:bg-agri-700'} text-white font-extrabold text-xs shrink-0">
+                                        ${showComplaintMode ? 'Kirim Keluhan' : 'Kirim'}
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
                     </div>
-                    <form onsubmit="sendChatMessage(event)" class="flex gap-2">
-                        <input id="chat-input" type="text" required placeholder="Tulis pesan..." class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-                        <button type="submit" class="px-4 py-2 rounded-xl bg-agri-600 text-white font-extrabold text-xs">Kirim</button>
-                    </form>
                 </div>
-            `, 'max-w-lg');
+            `, 'max-w-3xl');
         }
         function sendChatMessage(e) {
             e.preventDefault();
@@ -1939,10 +2116,25 @@
             const rawText = (document.getElementById('chat-input')?.value || '').trim();
             if (!rawText || !activeChatPeerId) return;
             const db = getDB();
-            db.messages.push({ id: 'msg-' + Date.now(), senderId: user.id, receiverId: activeChatPeerId, productId: activeChatProductId, orderId: activeChatOrderId || null, channel: activeChatChannel, text: rawText, timestamp: Date.now() });
+            const complaintType = document.getElementById('chat-complaint-type')?.value || '';
+            const orderRef = document.getElementById('chat-order-ref')?.value || activeChatOrderId || null;
+            const isComplaint = activeChatChannel === 'complaint';
+            const finalText = isComplaint && complaintType ? `[${complaintType}] ${rawText}` : rawText;
+
+            db.messages.push({
+                id: 'msg-' + Date.now(),
+                senderId: user.id,
+                receiverId: activeChatPeerId,
+                productId: activeChatProductId,
+                orderId: orderRef || null,
+                channel: isComplaint ? 'complaint' : 'direct',
+                text: finalText,
+                timestamp: Date.now()
+            });
             saveDB(db);
             renderNavbar();
             openChatModal();
+            showToast(isComplaint ? 'Keluhan terkirim ke Admin!' : 'Pesan terkirim.');
         }
 
         // ==================== 11. RENDER ROOT ====================
