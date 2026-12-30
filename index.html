@@ -625,15 +625,20 @@
             }
         }
         function selectLoginRoleCard(role, email) {
-            const db = getDB();
-            const targetUser = db.users.find(u => (email && (u.email || '').toLowerCase() === email.toLowerCase()) || u.role === role);
-            if (!targetUser) return showToast(`Akun untuk peran ${role} belum tersedia.`, 'error');
-            if (targetUser.blocked) return showToast('Akun ini sedang diblokir oleh Admin.', 'error');
-            currentUser = { ...targetUser };
-            closeModal();
-            showToast(`Masuk sebagai ${targetUser.name} (${targetUser.role})`);
-            currentView = targetUser.role === 'petani' ? 'farmer' : targetUser.role === 'admin' ? 'admin' : 'home';
-            renderAll();
+            // Tidak lagi langsung login lewat klik ikon; hanya mengisi hint email agar user tetap wajib login dengan kata sandi
+            const emailInput = document.getElementById('login-email');
+            const passInput = document.getElementById('login-password');
+            if (emailInput && email) emailInput.value = email;
+            if (passInput) {
+                passInput.value = '';
+                passInput.focus();
+            }
+            document.querySelectorAll('[data-login-role-card]').forEach(card => {
+                const isTarget = card.getAttribute('data-login-role-card') === role;
+                card.classList.toggle('ring-2', isTarget);
+                card.classList.toggle('ring-agri-500', isTarget);
+            });
+            showToast(`Silakan masukkan kata sandi untuk akun ${role}.`, 'warning');
         }
         function selectRegisterRoleCard(role) {
             const roleSelect = document.getElementById('reg-role');
@@ -679,19 +684,22 @@
                     </div>
                     <div class="p-5 sm:p-7 space-y-5">
                         ${!isRegister ? `
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                                <button type="button" onclick="selectLoginRoleCard('pembeli', 'siti.pembeli@agriconnect.id')" class="rounded-2xl border-2 border-harvest-200 bg-harvest-50/60 p-4 flex flex-col items-center gap-2 hover:border-harvest-400 transition">
-                                    <div class="w-10 h-10 rounded-xl bg-harvest-500 text-white flex items-center justify-center"><i data-lucide="shopping-bag" class="w-5 h-5"></i></div>
-                                    <span class="text-xs font-extrabold text-slate-900">Pembeli</span>
-                                </button>
-                                <button type="button" onclick="selectLoginRoleCard('petani', 'hendra.petani@agriconnect.id')" class="rounded-2xl border-2 border-agri-200 bg-agri-50/60 p-4 flex flex-col items-center gap-2 hover:border-agri-400 transition">
-                                    <div class="w-10 h-10 rounded-xl bg-agri-600 text-white flex items-center justify-center"><i data-lucide="sprout" class="w-5 h-5"></i></div>
-                                    <span class="text-xs font-extrabold text-slate-900">Petani Penjual</span>
-                                </button>
-                                <button type="button" onclick="selectLoginRoleCard('admin', 'admin@agriconnect.id')" class="rounded-2xl border-2 border-purple-200 bg-purple-50/60 p-4 flex flex-col items-center gap-2 hover:border-purple-400 transition">
-                                    <div class="w-10 h-10 rounded-xl bg-purple-600 text-white flex items-center justify-center"><i data-lucide="shield-check" class="w-5 h-5"></i></div>
-                                    <span class="text-xs font-extrabold text-slate-900">Admin</span>
-                                </button>
+                            <div class="space-y-2">
+                                <p class="text-[11px] font-bold text-slate-500 text-center">Wajib masuk dengan Email &amp; Kata Sandi terdaftar (tidak bisa langsung masuk lewat ikon)</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                    <button type="button" data-login-role-card="pembeli" onclick="selectLoginRoleCard('pembeli', 'siti.pembeli@agriconnect.id')" class="rounded-2xl border-2 border-harvest-200 bg-harvest-50/60 p-4 flex flex-col items-center gap-2 hover:border-harvest-400 transition">
+                                        <div class="w-10 h-10 rounded-xl bg-harvest-500 text-white flex items-center justify-center"><i data-lucide="shopping-bag" class="w-5 h-5"></i></div>
+                                        <span class="text-xs font-extrabold text-slate-900">Pembeli</span>
+                                    </button>
+                                    <button type="button" data-login-role-card="petani" onclick="selectLoginRoleCard('petani', 'hendra.petani@agriconnect.id')" class="rounded-2xl border-2 border-agri-200 bg-agri-50/60 p-4 flex flex-col items-center gap-2 hover:border-agri-400 transition">
+                                        <div class="w-10 h-10 rounded-xl bg-agri-600 text-white flex items-center justify-center"><i data-lucide="sprout" class="w-5 h-5"></i></div>
+                                        <span class="text-xs font-extrabold text-slate-900">Petani Penjual</span>
+                                    </button>
+                                    <button type="button" data-login-role-card="admin" onclick="selectLoginRoleCard('admin', 'admin@agriconnect.id')" class="rounded-2xl border-2 border-purple-200 bg-purple-50/60 p-4 flex flex-col items-center gap-2 hover:border-purple-400 transition">
+                                        <div class="w-10 h-10 rounded-xl bg-purple-600 text-white flex items-center justify-center"><i data-lucide="shield-check" class="w-5 h-5"></i></div>
+                                        <span class="text-xs font-extrabold text-slate-900">Admin</span>
+                                    </button>
+                                </div>
                             </div>
                             <form onsubmit="handleLoginSubmit(event)" class="space-y-3 pt-2 border-t border-slate-100">
                                 <div>
@@ -705,7 +713,7 @@
                                         <button id="login-password-toggle" type="button" onclick="togglePasswordVisibility('login-password', 'login-password-toggle')" class="p-1.5 rounded-lg text-slate-500 absolute right-2 top-1/2 -translate-y-1/2"><i data-lucide="eye" class="w-4 h-4"></i></button>
                                     </div>
                                 </div>
-                                <button type="submit" class="w-full py-3 rounded-xl bg-agri-600 hover:bg-agri-700 text-white font-extrabold text-sm shadow">Masuk</button>
+                                <button type="submit" class="w-full py-3 rounded-xl bg-agri-600 hover:bg-agri-700 text-white font-extrabold text-sm shadow">Masuk dengan Email &amp; Kata Sandi</button>
                             </form>
                             <div class="flex items-center justify-between text-xs bg-harvest-50 border border-harvest-200 rounded-2xl px-4 py-3">
                                 <span class="text-slate-700">Belum punya akun?</span>
