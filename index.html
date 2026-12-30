@@ -745,7 +745,10 @@
                                     <input id="reg-phone" type="tel" required placeholder="No. HP / WhatsApp" class="px-3 py-2 rounded-xl border border-slate-300 text-sm" />
                                     <select id="reg-kecamatan" required class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">${KECAMATAN_OKU.map(k => `<option value="${k}">${k}</option>`).join('')}</select>
                                     <input id="reg-email" type="email" required placeholder="Email" class="px-3 py-2 rounded-xl border border-slate-300 text-sm" />
-                                    <input id="reg-password" type="password" required minlength="3" placeholder="Password" class="px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+                                    <div class="relative">
+                                        <input id="reg-password" type="password" required minlength="3" placeholder="Password" class="w-full px-3 pr-10 py-2 rounded-xl border border-slate-300 text-sm" />
+                                        <button id="reg-password-toggle" type="button" onclick="togglePasswordVisibility('reg-password', 'reg-password-toggle')" class="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 absolute right-2 top-1/2 -translate-y-1/2" title="Lihat / Sembunyikan Password" aria-label="Lihat / Sembunyikan Password"><i data-lucide="eye" class="w-4 h-4"></i></button>
+                                    </div>
                                 </div>
                                 <input id="reg-landmark" type="text" required placeholder="Patokan Alamat (Contoh: Depan Masjid)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
                                 <textarea id="reg-address" rows="2" required placeholder="Alamat Lengkap Kab. OKU" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
@@ -953,11 +956,27 @@
                                 <label class="block font-bold text-slate-700 mb-1">Email *</label>
                                 <input id="edit-prof-email" type="email" required value="${user.email || ''}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
                             </div>
-                            <div>
-                                <label class="block font-bold text-slate-700 mb-1">Kata Sandi Baru <span class="font-normal text-slate-400">(Opsional)</span></label>
-                                <div class="relative">
-                                    <input id="edit-prof-password" type="password" minlength="3" placeholder="Kosongkan jika tetap" class="w-full px-3.5 pr-10 py-2.5 rounded-xl border border-slate-300 text-sm" />
-                                    <button id="edit-prof-pass-toggle" type="button" onclick="togglePasswordVisibility('edit-prof-password', 'edit-prof-pass-toggle')" class="p-1.5 rounded-lg text-slate-500 absolute right-2 top-1/2 -translate-y-1/2"><i data-lucide="eye" class="w-4 h-4"></i></button>
+                        </div>
+
+                        <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-3.5 space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <p class="font-extrabold text-amber-950 flex items-center gap-1.5"><i data-lucide="key-round" class="w-4 h-4 text-amber-600"></i> Keamanan Kata Sandi</p>
+                                <span class="text-[10px] text-amber-800 font-semibold">Kosongkan jika tidak ingin mengganti</span>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block font-bold text-slate-700 mb-1">Kata Sandi Sebelumnya</label>
+                                    <div class="relative">
+                                        <input id="edit-prof-old-password" type="password" placeholder="Masukkan kata sandi saat ini" class="w-full px-3.5 pr-10 py-2.5 rounded-xl border border-slate-300 text-sm bg-white" />
+                                        <button id="edit-prof-old-pass-toggle" type="button" onclick="togglePasswordVisibility('edit-prof-old-password', 'edit-prof-old-pass-toggle')" class="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 absolute right-2 top-1/2 -translate-y-1/2" title="Lihat / Sembunyikan Kata Sandi Sebelumnya" aria-label="Lihat / Sembunyikan Kata Sandi Sebelumnya"><i data-lucide="eye" class="w-4 h-4"></i></button>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block font-bold text-slate-700 mb-1">Kata Sandi Baru</label>
+                                    <div class="relative">
+                                        <input id="edit-prof-password" type="password" minlength="3" placeholder="Masukkan kata sandi baru" class="w-full px-3.5 pr-10 py-2.5 rounded-xl border border-slate-300 text-sm bg-white" />
+                                        <button id="edit-prof-pass-toggle" type="button" onclick="togglePasswordVisibility('edit-prof-password', 'edit-prof-pass-toggle')" class="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 absolute right-2 top-1/2 -translate-y-1/2" title="Lihat / Sembunyikan Kata Sandi Baru" aria-label="Lihat / Sembunyikan Kata Sandi Baru"><i data-lucide="eye" class="w-4 h-4"></i></button>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -1020,8 +1039,23 @@
             target.deliveryLandmark = (document.getElementById('edit-prof-landmark')?.value || '').trim();
             target.address = (document.getElementById('edit-prof-address')?.value || '').trim();
 
+            const oldPass = (document.getElementById('edit-prof-old-password')?.value || '').trim();
             const newPass = (document.getElementById('edit-prof-password')?.value || '').trim();
-            if (newPass) target.password = newPass;
+            if (oldPass || newPass) {
+                if (!oldPass) {
+                    return showToast('Masukkan kata sandi sebelumnya terlebih dahulu untuk mengganti kata sandi.', 'error');
+                }
+                if (oldPass !== target.password) {
+                    return showToast('Kata sandi sebelumnya tidak sesuai.', 'error');
+                }
+                if (!newPass) {
+                    return showToast('Masukkan kata sandi baru yang ingin disimpan.', 'error');
+                }
+                if (newPass.length < 3) {
+                    return showToast('Kata sandi baru minimal 3 karakter.', 'error');
+                }
+                target.password = newPass;
+            }
 
             if (target.role === 'petani') {
                 target.farmName = (document.getElementById('edit-prof-farm')?.value || '').trim() || '-';
